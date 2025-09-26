@@ -1,0 +1,23 @@
+Evaluation Report for: quantile_lgbm
+Generated at: 2025-09-24 23:05:12
+
+==================================================
+--- Evaluation for predictions_quantile_lgbm.parquet ---
+User-Level Metrics (on Test Set):
+  - Mean Absolute Error (MAE): 10.5701
+  - Root Mean Squared Error (RMSE): 33.9571
+  - R-squared (R²): 0.3925
+Cohort-Level Metrics (on Test Set):
+  - Mean Absolute Percentage Error (MAPE): 13.29%
+==================================================
+
+--- Customer Value Distribution Analysis ---
+
+Tier     | %_of_Users | User_Count | Avg_Predicted_LTV | Avg_Actual_LTV | Lift_vs_Avg_LTV | Total_Actual_Revenue | %_of_Total_Revenue
+---------+------------+------------+-------------------+----------------+-----------------+----------------------+-------------------
+Diamond  | 7.3%       | 36,049     | $84.54            | $76.43         | 6.06x           | $2,755,071           | 44.4%             
+Gold     | 3.6%       | 17,723     | $26.01            | $25.75         | 2.04x           | $456,338             | 7.4%              
+Silver   | 10.6%      | 52,381     | $22.66            | $21.86         | 1.73x           | $1,144,853           | 18.5%             
+Bronze   | 1.9%       | 9,562      | $13.79            | $19.98         | 1.58x           | $191,055             | 3.1%              
+Iron     | 13.1%      | 64,535     | $8.55             | $16.07         | 1.27x           | $1,037,179           | 16.7%             
+Zero-LTV | 63.4%      | 311,819    | $0.00             | $1.99          | 0.16x           | $620,503             | 10.0%             

@@ -1,0 +1,319 @@
+# -----------------
+# File Paths
+# -----------------
+paths:
+  raw_data: "data/raw/ltv_prediction_synthetic.parquet"
+  features: "data/processed/features.parquet"
+  user_metadata: "data/processed/user_metadata.parquet"
+  models: "outputs/models/"
+  predictions: "outputs/predictions/"
+  plots: "outputs/plots/"
+  reports: "outputs/reports/"
+  evaluations: "outputs/evaluations/"
+  config_snapshots: "outputs/config_snapshots/"
+  logs: "logs/pipeline.log"
+  monitoring_report: "outputs/reports/monitoring_report.html"
+
+# -----------------
+# Data Sourcing
+# -----------------
+data_sourcing:
+  # URL to download the raw dataset if it's not found locally.
+  data_url: "https://github.com/firatkorkmaz/LTV-Prediction/releases/download/data/ltv_prediction_synthetic.parquet"
+
+# -----------------
+# Data Generation
+# -----------------
+data_generation:
+  # If the raw data is not found and cannot be downloaded
+  rows: 7000000
+  seed: 42
+
+# -----------------
+# Feature Engineering
+# -----------------
+feature_engineering:
+  days_to_consider: 15
+  event_names:
+    - 'subscribe'
+    - 'renewal'
+    - 'refund'
+    - 'app_launch'
+    - 'auto_renew_off'
+    - 'paywall'
+    - 'free_trial'
+
+# -----------------
+# Model Training
+# -----------------
+training:
+  models_to_train:
+    - 'lgbm'
+    - 'xgboost'
+    - 'hurdle_lgbm'
+    - 'quantile_lgbm'
+    - 'ensemble'
+  
+  # Models that will undergo hyperparameter optimization
+  hpo_enabled_models:
+    - 'lgbm'
+    - 'xgboost'
+  
+  target_column: 'first_year_revenue'
+  hpo_test_size: 0.2
+  test_size: 0.2
+  random_state: 42
+  early_stopping_rounds: 50
+  target_transformation: true
+  shap_summary_sample_size: 2000
+  correlation_matrix_features: 20
+  
+  # Ensemble model configuration
+  ensemble_model:
+    # Available models: 'lgbm', 'xgboost', 'hurdle_lgbm', 'quantile_lgbm'
+    candidate_models: ['hurdle_lgbm', 'quantile_lgbm']
+    weighting_strategy: 'performance'
+
+  # Cross-Validation Strategy
+  cross_validation:
+    enabled: true
+    strategy: 'SlidingWindow'
+    n_splits: 5
+    min_validation_size: 0.20
+    stratify: false
+
+  # Automated Feature Selection
+  feature_selection:
+    enabled: true
+    # Options:
+    # method: 'importance_threshold' | threshold: 20
+    # method: 'top_k' | k: 50
+    # method: 'percentile' | percentile: 25
+    method: 'percentile'
+    percentile: 25
+
+  # Hyperparameter Optimization Configuration
+  hpo:
+    n_trials: 50
+    timeout: 600  # 10 minutes
+    direction: 'minimize'
+    early_stopping:
+      enabled: true
+      patience: 10
+      min_improvement: 0.001
+
+  model_params:
+    base:
+      n_estimators: 1000
+      n_jobs: -1
+      verbose: -1
+    
+    lgbm_base:
+      objective: 'regression_l1'
+      metric: 'mae'
+
+    xgboost_base:
+      objective: 'reg:squarederror'
+      eval_metric: 'mae'
+      booster: 'gbtree'
+
+    quantile_lgbm:
+      objective: 'quantile'
+      metric: 'quantile'
+      alpha: 0.75 
+      
+    hurdle_lgbm:
+      classifier:
+        objective: 'binary'
+        metric: 'auc'
+        is_unbalance: true
+        scale_pos_weight: 1.0
+      regressor:
+        objective: 'regression_l1'
+        metric: 'mae'
+        min_child_samples: 20
+
+# -----------------
+# A/B Testing Configuration
+# -----------------
+ab_testing:
+  significance_level: 0.05
+  confidence_level: 0.95
+  min_detectable_effect: 0.05
+  tests:
+    - 'paired_ttest'
+    - 'wilcoxon_signed_rank'
+  effect_size_metrics:
+    - 'cohens_d'
+  bootstrap:
+    enabled: true
+    n_samples: 1000
+    confidence_level: 0.95
+  multiple_comparison:
+    method: 'bonferroni'
+    enabled: true
+
+# -----------------
+# Prediction & Monitoring
+# -----------------
+prediction:
+  # 'auto': Selects the best model based on metrics from the 'reports' directory.
+  # 'manual': Uses the 'production_model' value from the 'training' section.
+  production_model_selection: 'auto'
+  
+  # Fallback model if 'production_model_selection' is 'manual' or auto-selection fails.
+  # Models to select: 'quantile_lgbm', 'hurdle_lgbm', 'lgbm', 'xgboost', 'ensemble'
+  production_model: 'hurdle_lgbm'
+  
+  # --- Settings for 'auto' mode ---
+  # Metric from JSON reports to use for comparison.
+  # Options: 'user_mae', 'user_rmse', 'user_r2', 'cohort_mape', 'classifier_auc'
+  model_selection_metric: 'cohort_mape'
+  
+  # 'minimize' for errors (mae, rmse, mape), 'maximize' for scores (r2, auc)
+  model_selection_direction: 'minimize'
+  
+  fallback_metrics: ['user_mae', 'user_rmse']
+  output_columns:
+    - 'user_id'
+    - 'country'
+    - 'first_event_date'
+    - 'predicted_ltv'
+  # Quality checks for predictions
+  quality_checks:
+    enabled: true
+    max_prediction_value: 10000
+    min_prediction_value: 0
+    outlier_percentiles: [1, 99]
+
+# Enhanced Monitoring Configuration
+monitoring:
+  monitoring_sample_size: 5000
+  monitoring_days: 30
+  reference_features_path: "data/processed/features.parquet"
+  drift_sensitivity: 'medium'  # low, medium, high
+  alert_thresholds:
+    feature_drift: 0.3
+    data_quality: 0.8
+    prediction_quality: 0.2
+  schedule:
+    frequency: 'weekly'  # daily, weekly, monthly
+    day_of_week: 'monday'
+  notifications:
+    enabled: false
+    email_recipients: []
+    smtp_config: {}
+
+# -----------------
+# Enhanced Hyperparameter Optimization Search Space
+# -----------------
+hpo_params:
+  lgbm:
+    learning_rate:    { type: float, low: 0.01, high: 0.3, log: false }
+    num_leaves:       { type: int,   low: 20,   high: 300 }
+    max_depth:        { type: int,   low: 3,    high: 15 }
+    feature_fraction: { type: float, low: 0.6,  high: 1.0 }
+    bagging_fraction: { type: float, low: 0.6,  high: 1.0 }
+    bagging_freq:     { type: int,   low: 1,    high: 7 }
+    lambda_l1:        { type: float, low: 1e-8, high: 10.0, log: true }
+    lambda_l2:        { type: float, low: 1e-8, high: 10.0, log: true }
+    min_child_samples: { type: int,   low: 10,   high: 100 }
+    min_child_weight:  { type: float, low: 1e-3, high: 10.0, log: true }
+
+  xgboost:
+    learning_rate:    { type: float, low: 0.01, high: 0.3, log: false }
+    max_depth:        { type: int,   low: 3,    high: 15 }
+    subsample:        { type: float, low: 0.6,  high: 1.0 }
+    colsample_bytree: { type: float, low: 0.6,  high: 1.0 }
+    colsample_bylevel: { type: float, low: 0.6,  high: 1.0 }
+    gamma:            { type: float, low: 1e-8, high: 1.0, log: true }
+    reg_lambda:       { type: float, low: 1e-8, high: 10.0, log: true }
+    reg_alpha:        { type: float, low: 1e-8, high: 10.0, log: true }
+    min_child_weight: { type: float, low: 1,    high: 10.0 }
+
+# -----------------
+# Model Evaluation & Validation
+# -----------------
+evaluation:
+  metrics:
+    user_level:
+      - 'mae'
+      - 'rmse'
+      - 'r2'
+      - 'mape'
+      - 'medae'
+    cohort_level:
+      - 'mape'
+      - 'wmape'
+      - 'correlation'
+    business_metrics:
+      - 'revenue_coverage'
+      - 'precision_at_k'
+      - 'lift'
+  
+  plots:
+    figure_size: [12, 8]
+    dpi: 150
+    color_schemes:
+      comparison: 'Set2'
+      heatmap: 'RdBu_r'
+      feature_importance: 'viridis'
+    save_formats: ['png', 'pdf']
+  
+  shap:
+    enabled: true
+    sample_size: 2000
+    plot_types:
+      - 'summary'
+      - 'dependence'
+      - 'waterfall'
+    dependence_features: 5
+
+# -----------------
+# Logging & Debugging
+# -----------------
+logging:
+  level: 'INFO'
+  format: '%(asctime)s - %(levelname)s - %(message)s'
+  separate_loggers:
+    training: 'logs/training.log'
+    evaluation: 'logs/evaluation.log'
+    monitoring: 'logs/monitoring.log'
+  rotation:
+    enabled: true
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+
+# -----------------
+# Performance & Resource Management
+# -----------------
+performance:
+  n_jobs: -1
+  memory_limit_gb: 8
+  batch_size: 10000
+  gpu_acceleration: false
+  
+# -----------------
+# Data Quality & Validation
+# -----------------
+data_quality:
+  max_missing_percentage: 0.1
+  outlier_detection:
+    enabled: true
+    method: 'iqr'  # iqr, zscore, isolation_forest
+    threshold: 3.0
+  validation_rules:
+    revenue_positive: false  # 'false' to allow for refunds in transactional data
+    date_range_check: true
+    feature_ranges: {}
+    
+# -----------------
+# Security & Privacy
+# -----------------
+security:
+  anonymization:
+    enabled: false
+    pii_fields: ['user_id']
+    method: 'hash'  # hash, encrypt, mask
+  model_encryption: false
+  access_logging: true

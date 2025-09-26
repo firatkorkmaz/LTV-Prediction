@@ -1,0 +1,23 @@
+Evaluation Report for: ensemble
+Generated at: 2025-09-24 23:07:50
+
+==================================================
+--- Evaluation for predictions_ensemble.parquet ---
+User-Level Metrics (on Test Set):
+  - Mean Absolute Error (MAE): 9.5671
+  - Root Mean Squared Error (RMSE): 33.8384
+  - R-squared (R²): 0.3968
+Cohort-Level Metrics (on Test Set):
+  - Mean Absolute Percentage Error (MAPE): 31.54%
+==================================================
+
+--- Customer Value Distribution Analysis ---
+
+Tier     | %_of_Users | User_Count | Avg_Predicted_LTV | Avg_Actual_LTV | Lift_vs_Avg_LTV | Total_Actual_Revenue | %_of_Total_Revenue
+---------+------------+------------+-------------------+----------------+-----------------+----------------------+-------------------
+Diamond  | 11.3%      | 55,410     | $52.38            | $56.08         | 4.45x           | $3,107,426           | 50.1%             
+Gold     | 11.3%      | 55,365     | $14.98            | $24.34         | 1.93x           | $1,347,535           | 21.7%             
+Silver   | 11.3%      | 55,455     | $7.86             | $17.69         | 1.40x           | $980,802             | 15.8%             
+Bronze   | 11.3%      | 55,410     | $1.07             | $10.16         | 0.81x           | $563,186             | 9.1%              
+Iron     | 11.3%      | 55,411     | $0.37             | $3.72          | 0.29x           | $206,024             | 3.3%              
+Zero-LTV | 43.7%      | 215,018    | $0.00             | $0.00          | 0.00x           | $25                  | 0.0%              

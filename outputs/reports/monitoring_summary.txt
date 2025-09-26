@@ -1,0 +1,26 @@
+============================================================
+DATA DRIFT MONITORING SUMMARY
+============================================================
+
+Report Generated: 2025-09-24 23:10:52
+Monitoring Period: 30 days
+
+MONITORING CONFIGURATION:
+------------------------------
+  monitoring_sample_size: 5000
+  monitoring_days: 30
+  reference_features_path: data/processed/features.parquet
+  drift_sensitivity: medium
+  alert_thresholds: {'feature_drift': 0.3, 'data_quality': 0.8, 'prediction_quality': 0.2}
+  schedule: {'frequency': 'weekly', 'day_of_week': 'monday'}
+  notifications: {'enabled': False, 'email_recipients': [], 'smtp_config': {}}
+
+Detailed Report: monitoring_report.html
+
+RECOMMENDATIONS:
+--------------------
+1. Review the detailed HTML report for specific drift metrics
+2. Monitor key business metrics alongside feature drift
+3. Set up automated alerts for critical drift thresholds
+4. Consider model retraining if significant drift is detected
+5. Pay attention to correlation matrix changes between reference and current data

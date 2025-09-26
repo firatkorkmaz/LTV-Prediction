@@ -1,0 +1,23 @@
+Evaluation Report for: hurdle_lgbm
+Generated at: 2025-09-24 23:08:41
+
+==================================================
+--- Evaluation for predictions_hurdle_lgbm.parquet ---
+User-Level Metrics (on Test Set):
+  - Mean Absolute Error (MAE): 9.3407
+  - Root Mean Squared Error (RMSE): 34.1915
+  - R-squared (R²): 0.3841
+Cohort-Level Metrics (on Test Set):
+  - Mean Absolute Percentage Error (MAPE): 42.22%
+==================================================
+
+--- Customer Value Distribution Analysis ---
+
+Tier     | %_of_Users | User_Count | Avg_Predicted_LTV | Avg_Actual_LTV | Lift_vs_Avg_LTV | Total_Actual_Revenue | %_of_Total_Revenue
+---------+------------+------------+-------------------+----------------+-----------------+----------------------+-------------------
+Diamond  | 11.2%      | 55,275     | $45.05            | $55.82         | 4.43x           | $3,085,221           | 49.7%             
+Gold     | 11.2%      | 55,007     | $10.50            | $24.70         | 1.96x           | $1,358,934           | 21.9%             
+Silver   | 11.3%      | 55,546     | $5.86             | $17.73         | 1.41x           | $984,868             | 15.9%             
+Bronze   | 11.2%      | 55,275     | $2.64             | $10.28         | 0.82x           | $568,148             | 9.2%              
+Iron     | 11.2%      | 55,279     | $0.82             | $3.76          | 0.30x           | $207,802             | 3.3%              
+Zero-LTV | 43.8%      | 215,687    | $0.00             | $0.00          | 0.00x           | $25                  | 0.0%              

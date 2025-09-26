@@ -1,0 +1,91 @@
+LTV-Prediction/
+├── data/
+│   ├── processed/
+│   │   ├── features.parquet
+│   │   └── user_metadata.parquet
+│   └── raw/
+│       ├── LTV_Data_Generator.py
+│       ├── ltv_prediction_synthetic.parquet
+│       └── ltv_prediction_synthetic_info.txt
+├── logs/
+│   ├── pipeline_abtest_[date].log
+│   ├── pipeline_evaluate_[date].log
+│   ├── pipeline_monitor_[date].log
+│   ├── pipeline_predict_[date].log
+│   └── pipeline_train_[date].log
+├── notebooks/
+│   ├── EDA.ipynb
+│   ├── EDA.py
+│   ├── LTV_Data_Playground.ipynb
+│   └── ltv_prediction_synthetic_1000rows.csv
+├── outputs/
+│   ├── config_snapshots/
+│   │   ├── config_snapshot_abtest_[date].yaml
+│   │   ├── config_snapshot_monitor_[date].yaml
+│   │   ├── config_snapshot_predict_[date].yaml
+│   │   └── config_snapshot_train_[date].yaml
+│   ├── evaluations/
+│   │   ├── evaluation_ensemble_[date].txt
+│   │   ├── evaluation_hurdle_[date].txt
+│   │   ├── evaluation_lgbm_[date].txt
+│   │   ├── evaluation_quantile_lgbm_[date].txt
+│   │   └── evaluation_xgboost_[date].txt
+│   ├── models/
+│   │   ├── ensemble.joblib
+│   │   ├── hurdle_lgbm.joblib
+│   │   ├── lgbm.joblib
+│   │   ├── quantile_lgbm.joblib
+│   │   └── xgboost.joblib
+│   ├── plots/
+│   │   ├── _ab_test_results.png
+│   │   ├── _feature_correlation_heatmap.png
+│   │   ├── _model_comparison_cohorts.png
+│   │   ├── _model_comparison_metrics.png
+│   │   ├── [model_name]_cohort_level_evaluation.png
+│   │   ├── [model_name]_error_analysis_decile.png
+│   │   ├── [model_name]_feature_importance.png
+│   │   ├── [model_name]_shap_dependence_initial_revenue.png
+│   │   ├── [model_name]_shap_dependence_monetization_event_ratio.png
+│   │   ├── [model_name]_shap_dependence_time_to_first_purchase.png
+│   │   ├── [model_name]_shap_summary.png
+│   │   └── [model_name]_user_level_evaluation.png
+│   ├── predictions/
+│   │   ├── predictions_ensemble.parquet
+│   │   ├── predictions_hurdle_lgbm.parquet
+│   │   ├── predictions_lgbm.parquet
+│   │   ├── predictions_quantile_lgbm.parquet
+│   │   └── predictions_xgboost.parquet
+│   └── reports/
+│       ├── ab_test_results.json
+│       ├── ab_test_summary.txt
+│       ├── comprehensive_evaluation_results.json
+│       ├── cv_results.json
+│       ├── ensemble_evaluation_report.json
+│       ├── hurdle_lgbm_evaluation_report.json
+│       ├── lgbm_evaluation_report.json
+│       ├── monitoring_report.html
+│       ├── monitoring_report.json
+│       ├── monitoring_summary.txt
+│       ├── quantile_lgbm_evaluation_report.json
+│       └── xgboost_evaluation_report.json
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py
+│   ├── evaluate_predictions.py
+│   ├── evaluation.py
+│   ├── feature_engineering.py
+│   ├── monitoring.py
+│   ├── predict.py
+│   ├── train.py
+│   └── utils.py
+├── tests/
+│   ├── test_data_loader.py
+│   ├── test_features.py
+│   └── test_utils.py
+├── config.yaml
+├── file_folder_tree.txt
+├── full_cmd_output.txt
+├── main.py
+├── pytest.ini
+├── README.md
+└── requirements.txt

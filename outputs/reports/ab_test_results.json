@@ -1,0 +1,352 @@
+{
+    "ensemble_vs_hurdle_lgbm": {
+        "model_a": "ensemble",
+        "model_b": "hurdle_lgbm",
+        "mae_a": 9.567061923093869,
+        "mae_b": 9.34072594219344,
+        "mae_difference": 0.22633598090042817,
+        "relative_improvement": 2.365783588732474,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 43.10888381997692,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 46681144056.5,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.06145457458813899,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 0.21604550311318368,
+            "upper_bound": 0.23662645868767204,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "ensemble_vs_lgbm": {
+        "model_a": "ensemble",
+        "model_b": "lgbm",
+        "mae_a": 9.567061923093869,
+        "mae_b": 8.836666151530649,
+        "mae_difference": 0.7303957715632201,
+        "relative_improvement": 7.634483579542038,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 96.87876864104258,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 31562675178.0,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.1381071135666718,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 0.715619040877628,
+            "upper_bound": 0.7451725022488183,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "ensemble_vs_quantile_lgbm": {
+        "model_a": "ensemble",
+        "model_b": "quantile_lgbm",
+        "mae_a": 9.567061923093869,
+        "mae_b": 10.570141167001772,
+        "mae_difference": -1.0030792439079033,
+        "relative_improvement": -10.484715704479521,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": -135.5179029551624,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 52843096275.5,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": -0.19318976362192133,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": -1.0175865671988897,
+            "upper_bound": -0.9885719206169221,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "ensemble_vs_xgboost": {
+        "model_a": "ensemble",
+        "model_b": "xgboost",
+        "mae_a": 9.567061923093869,
+        "mae_b": 9.13970707410333,
+        "mae_difference": 0.42735484899053944,
+        "relative_improvement": 4.466939300967106,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 51.34577426743889,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 54241774224.0,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.07319680852051716,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 0.4110418936640299,
+            "upper_bound": 0.44366780431705133,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "hurdle_lgbm_vs_lgbm": {
+        "model_a": "hurdle_lgbm",
+        "model_b": "lgbm",
+        "mae_a": 9.34072594219344,
+        "mae_b": 8.836666151530649,
+        "mae_difference": 0.5040597906627919,
+        "relative_improvement": 5.396366340070843,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 105.97056603233732,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 32973091298.5,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.15106807407905348,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 0.49473700888509936,
+            "upper_bound": 0.5133825724404913,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "hurdle_lgbm_vs_quantile_lgbm": {
+        "model_a": "hurdle_lgbm",
+        "model_b": "quantile_lgbm",
+        "mae_a": 9.34072594219344,
+        "mae_b": 10.570141167001772,
+        "mae_difference": -1.2294152248083314,
+        "relative_improvement": -13.161880911791673,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": -102.21650983930222,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 50676276644.0,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": -0.14571641785695402,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": -1.2529888436401377,
+            "upper_bound": -1.2058416059765296,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "hurdle_lgbm_vs_xgboost": {
+        "model_a": "hurdle_lgbm",
+        "model_b": "xgboost",
+        "mae_a": 9.34072594219344,
+        "mae_b": 9.13970707410333,
+        "mae_difference": 0.20101886809011127,
+        "relative_improvement": 2.15206900763547,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 30.62675007023435,
+                "p_value": 8.434130039019504e-206,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 54278731803.0,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.04366046461428692,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 0.18815461349098106,
+            "upper_bound": 0.2138831226892446,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "lgbm_vs_quantile_lgbm": {
+        "model_a": "lgbm",
+        "model_b": "quantile_lgbm",
+        "mae_a": 8.836666151530649,
+        "mae_b": 10.570141167001772,
+        "mae_difference": -1.7334750154711234,
+        "relative_improvement": -19.616844019515874,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": -127.4524535539895,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 9894483665.5,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": -0.18169193027784508,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": -1.7601324348342509,
+            "upper_bound": -1.7068175961080074,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "lgbm_vs_xgboost": {
+        "model_a": "lgbm",
+        "model_b": "xgboost",
+        "mae_a": 8.836666151530649,
+        "mae_b": 9.13970707410333,
+        "mae_difference": -0.30304092257268067,
+        "relative_improvement": -3.429358056264118,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": -49.8693846330215,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 25702851922.5,
+                "p_value": 0.0,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": -0.07109211712353385,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": -0.314951038486518,
+            "upper_bound": -0.291130806658847,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    },
+    "quantile_lgbm_vs_xgboost": {
+        "model_a": "quantile_lgbm",
+        "model_b": "xgboost",
+        "mae_a": 10.570141167001772,
+        "mae_b": 9.13970707410333,
+        "mae_difference": 1.4304340928984427,
+        "relative_improvement": 13.53278135361163,
+        "sample_size": 492069,
+        "statistical_tests": {
+            "paired_ttest": {
+                "statistic": 105.37101129523741,
+                "p_value": 0.0,
+                "significant": "True"
+            },
+            "wilcoxon_signed_rank": {
+                "statistic": 39959098638.5,
+                "p_value": 6.5775148387117835e-264,
+                "significant": "True"
+            }
+        },
+        "effect_size": {
+            "cohens_d": 0.15021336901490367,
+            "interpretation": "negligible"
+        },
+        "confidence_interval": {
+            "level": 0.95,
+            "lower_bound": 1.4038271227531076,
+            "upper_bound": 1.4570410630437853,
+            "contains_zero": "False"
+        },
+        "practical_significance": {
+            "threshold": 0.05,
+            "is_significant": "True"
+        }
+    }
+}

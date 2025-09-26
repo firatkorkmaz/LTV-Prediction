@@ -1,0 +1,23 @@
+Evaluation Report for: xgboost
+Generated at: 2025-09-24 23:09:10
+
+==================================================
+--- Evaluation for predictions_xgboost.parquet ---
+User-Level Metrics (on Test Set):
+  - Mean Absolute Error (MAE): 9.1397
+  - Root Mean Squared Error (RMSE): 34.8187
+  - R-squared (R²): 0.3613
+Cohort-Level Metrics (on Test Set):
+  - Mean Absolute Percentage Error (MAPE): 49.33%
+==================================================
+
+--- Customer Value Distribution Analysis ---
+
+Tier     | %_of_Users | User_Count | Avg_Predicted_LTV | Avg_Actual_LTV | Lift_vs_Avg_LTV | Total_Actual_Revenue | %_of_Total_Revenue
+---------+------------+------------+-------------------+----------------+-----------------+----------------------+-------------------
+Diamond  | 11.4%      | 55,856     | $47.22            | $53.72         | 4.26x           | $3,000,771           | 48.4%             
+Gold     | 11.3%      | 55,782     | $5.81             | $25.97         | 2.06x           | $1,448,840           | 23.3%             
+Silver   | 11.4%      | 55,930     | $2.17             | $17.38         | 1.38x           | $972,318             | 15.7%             
+Bronze   | 11.4%      | 55,856     | $0.84             | $9.90          | 0.78x           | $552,709             | 8.9%              
+Iron     | 11.4%      | 55,857     | $0.24             | $3.83          | 0.30x           | $213,696             | 3.4%              
+Zero-LTV | 43.2%      | 212,788    | $0.00             | $0.08          | 0.01x           | $16,664              | 0.3%              

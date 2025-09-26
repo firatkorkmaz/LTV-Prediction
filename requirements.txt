@@ -1,0 +1,21 @@
+# requirements.txt
+
+pandas
+pyarrow
+numpy
+scikit-learn
+lightgbm
+xgboost
+optuna
+shap
+joblib
+scipy
+evidently==0.6.7
+setuptools
+pyyaml
+psutil
+gputil
+matplotlib
+seaborn
+plotly
+pytest

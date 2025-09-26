@@ -1,0 +1,304 @@
+============================================================
+A/B TEST SUMMARY REPORT
+============================================================
+
+TEST: ensemble_vs_hurdle_lgbm
+----------------------------------------
+Control (A): ensemble
+Treatment (B): hurdle_lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.5671
+  MAE (B): 9.3407
+  Difference (A-B): 0.2263
+  Relative Improvement: 2.37%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.0615 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [0.2160, 0.2366]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy hurdle_lgbm (statistically and practically better)
+============================================================
+
+TEST: ensemble_vs_lgbm
+----------------------------------------
+Control (A): ensemble
+Treatment (B): lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.5671
+  MAE (B): 8.8367
+  Difference (A-B): 0.7304
+  Relative Improvement: 7.63%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.1381 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [0.7156, 0.7452]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy lgbm (statistically and practically better)
+============================================================
+
+TEST: ensemble_vs_quantile_lgbm
+----------------------------------------
+Control (A): ensemble
+Treatment (B): quantile_lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.5671
+  MAE (B): 10.5701
+  Difference (A-B): -1.0031
+  Relative Improvement: -10.48%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: -0.1932 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [-1.0176, -0.9886]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Keep ensemble (statistically and practically better)
+============================================================
+
+TEST: ensemble_vs_xgboost
+----------------------------------------
+Control (A): ensemble
+Treatment (B): xgboost
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.5671
+  MAE (B): 9.1397
+  Difference (A-B): 0.4274
+  Relative Improvement: 4.47%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.0732 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [0.4110, 0.4437]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy xgboost (statistically and practically better)
+============================================================
+
+TEST: hurdle_lgbm_vs_lgbm
+----------------------------------------
+Control (A): hurdle_lgbm
+Treatment (B): lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.3407
+  MAE (B): 8.8367
+  Difference (A-B): 0.5041
+  Relative Improvement: 5.40%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.1511 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [0.4947, 0.5134]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy lgbm (statistically and practically better)
+============================================================
+
+TEST: hurdle_lgbm_vs_quantile_lgbm
+----------------------------------------
+Control (A): hurdle_lgbm
+Treatment (B): quantile_lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.3407
+  MAE (B): 10.5701
+  Difference (A-B): -1.2294
+  Relative Improvement: -13.16%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: -0.1457 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [-1.2530, -1.2058]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Keep hurdle_lgbm (statistically and practically better)
+============================================================
+
+TEST: hurdle_lgbm_vs_xgboost
+----------------------------------------
+Control (A): hurdle_lgbm
+Treatment (B): xgboost
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 9.3407
+  MAE (B): 9.1397
+  Difference (A-B): 0.2010
+  Relative Improvement: 2.15%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.0437 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [0.1882, 0.2139]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy xgboost (statistically and practically better)
+============================================================
+
+TEST: lgbm_vs_quantile_lgbm
+----------------------------------------
+Control (A): lgbm
+Treatment (B): quantile_lgbm
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 8.8367
+  MAE (B): 10.5701
+  Difference (A-B): -1.7335
+  Relative Improvement: -19.62%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: -0.1817 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [-1.7601, -1.7068]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Keep lgbm (statistically and practically better)
+============================================================
+
+TEST: lgbm_vs_xgboost
+----------------------------------------
+Control (A): lgbm
+Treatment (B): xgboost
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 8.8367
+  MAE (B): 9.1397
+  Difference (A-B): -0.3030
+  Relative Improvement: -3.43%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: -0.0711 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [-0.3150, -0.2911]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Keep lgbm (statistically and practically better)
+============================================================
+
+TEST: quantile_lgbm_vs_xgboost
+----------------------------------------
+Control (A): quantile_lgbm
+Treatment (B): xgboost
+Sample Size: 492,069
+
+PERFORMANCE METRICS:
+  MAE (A): 10.5701
+  MAE (B): 9.1397
+  Difference (A-B): 1.4304
+  Relative Improvement: 13.53%
+
+STATISTICAL SIGNIFICANCE:
+  T-test p-value: 0.000000 (SIGNIFICANT)
+  Wilcoxon p-value: 0.000000 (SIGNIFICANT)
+
+EFFECT SIZE:
+  Cohen's d: 0.1502 (negligible)
+
+CONFIDENCE INTERVAL:
+  95% CI: [1.4038, 1.4570]
+  Contains zero: NO
+
+PRACTICAL SIGNIFICANCE:
+  Threshold: 0.0500
+  Is significant: YES
+
+RECOMMENDATION: Deploy xgboost (statistically and practically better)
+============================================================
+
